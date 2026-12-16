@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+% Keep resized math symbols searchable when the PDF is copied as text.
+\ifdefined\pdfglyphtounicode
+\pdfgentounicode=1
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\hypersetup{pdftitle={Local sieve geometry and reciprocal phases},pdfauthor={}}
+\title{Local sieve geometry and reciprocal phases}
+\author{}\date{}
+\newcommand{\doi}[1]{DOI: \href{https://doi.org/#1}{\texttt{#1}}}
+\begin{document}
+\maketitle\vspace{-2.6em}
+\begin{abstract}
+We determine the threshold for a charged two-coordinate sieve problem and
+its critical asymptotic. We give a dual certificate for bounding two-prime
+terms using one-prime information and an example where dynamic
+reciprocal phases force a large Fourier $\ell^1$ norm. These results
+are separate from the numerical audit of a bounded-gap argument.
+They make no new prime-gap claim. The uncharged spectral problem
+and the basic large-sieve input have known precedents, which we
+separate from the derived charged formulas and the scoped bounds.
+\end{abstract}
+
+\section{A charged two-coordinate threshold}
+Let $T=\{(x,y):x,y\ge0,\ x+y\le1\}$. For $f\in L^2(T)$ let $E_xf(y)$ be the
+integral of $f$ in the other variable, with $E_y$ defined symmetrically.
+For $0<U\le1$ and $\alpha\ge0$ put
+\[
+ M(U,\alpha)=\sup_{f\ne0}
+ \frac{\|\one_{[0,U]}E_xf\|_2^2+\|\one_{[0,U]}E_yf\|_2^2-
+       \alpha |\int_T f|^2}{\|f\|_2^2}.
+\]
+The uncharged interpolation $M(U,0)$ is a form of the two-variable
+truncated problem in Polymath8b, Section 6 \cite{PWM}. The charge is
+a penalty on the double erasure, not a claim about prime-pair
+distribution.
+
+\begin{theorem}\label{thm:phase}
+Define $B_U,Q_U$ by
+\[
+(B_U,Q_U)=
+\begin{cases}
+(U^2/2,U),&0<U\le1/2,\\[2pt]
+\left(\dfrac{U+aL}{4(1+aL)},\dfrac{1+2aL}{2(1+aL)}\right),
+ &1/2<U<1,\quad a=1-U,\quad L=\log(U/a),\\[4pt]
+(1/4,1/2),&U=1.
+\end{cases}
+\]
+Then $M(U,\alpha)>1$ exactly when $\alpha<\alpha_c(U)$, where
+$\alpha_c(U)=2/(3-4 B_U)$; otherwise $M(U,\alpha)=1$.
+For fixed $U$, as $\alpha\uparrow\alpha_c(U)$ from below,
+\begin{equation}\label{eq:critical}
+ (\alpha_c(U)-\alpha)\log\frac{U}{M(U,\alpha)-1}
+ \longrightarrow 2\alpha_c(U)^2(1-Q_U)^2 .
+\end{equation}
+In particular the uncut critical cost is $1$ and its asymptotic
+constant is $1/2$.
+\end{theorem}
+\begin{proof}
+Antisymmetrize a zero-mean function supported in $(0,\epsilon)$
+against the indicator of $[\epsilon,1-\epsilon]$. The double
+integral vanishes and the ratio tends to $1$ as $\epsilon\downarrow0$,
+so $M(U,\alpha)\ge1$. Indeed for $\epsilon<U$ the two strips
+are disjoint up to null sets and the ratio is $1-2\epsilon$.
+
+For $\lambda=1+b>1$, test $M(U,\alpha)\le\lambda$ by inverting
+$\lambda I+\alpha|1\rangle\langle1|$ on $L^2(T)$ before testing
+the two-erasure norm. Since $\|1\|_{L^2(T)}^2=1/2$, the
+Sherman--Morrison formula gives
+\[
+ (\lambda I+\alpha|1\rangle\langle1|)^{-1}
+ =\lambda^{-1}\left(I-\frac{\alpha}{\lambda+\alpha/2}
+ |1\rangle\langle1|\right).
+\]
+On $L^2([0,U])\oplus L^2([0,U])$, the diagonal Gram blocks are
+multiplication by $1-x$. The off-diagonal kernel is
+$\one_{x+y\le1}$, or $1\otimes1-W$, where $W$ has kernel
+$W(x,y)=\one_{x+y>1}$ on $[0,U]^2$. Its row integral is at
+most $x$. Symmetry and
+$2|g(x)\overline{g(y)}|\le |g(x)|^2+|g(y)|^2$ give
+\[
+ |\langle g,Wg\rangle|\le
+ \int_0^U|g(x)|^2\!\int_0^U W(x,y)\,dy\,dx
+ \le \langle g,xg\rangle .
+\]
+Thus $-xI\preceq W\preceq xI$, with $xI$ denoting multiplication by
+$x$. On the antisymmetric sector $(g,-g)$ the charge vanishes. The
+Gram operator is $(1-x)I-1\otimes1+W\preceq I$.
+
+On the symmetric sector $(g,g)$, the adjoint of the two-erasure map
+sends $(g,g)$ to $g(x)+g(y)$, which pairs with the constant $1$ on
+$T$ as $2\langle g,1-x\rangle$ (extend $g$ by zero outside $[0,U]$).
+For the unitary embedding $g\mapsto (g,g)/\sqrt2$ the pairing is
+therefore $\sqrt2\langle g,1-x\rangle$. Its square gives the factor
+$2$ in the correction $\kappa(1-x)\otimes(1-x)$ after multiplication
+by $\lambda$. Write
+\[
+ R_b=(b+x)I+W\succeq bI,\qquad
+ \kappa=\frac{2\alpha}{\lambda+\alpha/2}.
+\]
+The test is $R_b+\kappa(1-x)\otimes(1-x)\succeq1\otimes1$.
+Define $P=\langle1,R_b^{-1}1\rangle$,
+$Q=\langle1,R_b^{-1}x\rangle$, and $B=\langle x,R_b^{-1}x\rangle$.
+The equivalent inverse-form inequality is
+\[
+ P-\frac{\kappa(P-Q)^2}{1+\kappa(P-2Q+B)}\le1.
+\]
+Its denominator is positive; multiplying it through gives
+\begin{equation}\label{eq:det}
+ 1+\kappa(B-2Q+Q^2)+P[-1+\kappa(1-B)]\ge0.
+\end{equation}
+The inverse form strictly decreases in $\lambda$ and tends to $0$:
+the operator being inverted has strictly positive derivative
+since $\kappa'(\lambda)\ge-1/\lambda$ and $\|1-x\|^2\le1/3$.
+
+Here are explicit evaluations and endpoint checks. For $U\le1/2$
+use the multiplication operator $R_b=b+x$. For $U\ge1/2$ put
+\[
+ z=\frac{x+b}{1+2b},\quad z_0=\frac{1-U+b}{1+2b},\quad
+ L_b=\log\frac{U+b}{1-U+b},\quad h(z)=1-z\log\frac{z}{1-z},\quad H_0=1+z_0L_b .
+\]
+If $J_f=(x+b)R_b^{-1}f$ then $J_f=f$ on $[0,1-U]$ and on
+$[1-U,U]$,
+\[
+ J_1=\frac{h(z)}{H_0},\qquad J_x=\frac{x+b}{2}+
+ \frac{1-U-b}{2H_0}h(z).
+\]
+At $x=1-U$, the boundary values follow from
+$z_0/(1-z_0)=e^{-L_b}$ and $h(z_0)=H_0$. The derivative identity
+$J_f'=f'-J_f(1-x)/(1+b-x)$ integrates to the equation for $R_b$
+with those boundary values. To see the limits directly, write
+$a=1-U$, $s=1+2b$, $D=2U-1$ and $G=\log((a+b)/b)$. Symmetry of
+the overlap gives $\int_{z_0}^{1-z_0}\log(z/(1-z))\,dz=0$.
+Integration by parts yields
+$\int_a^U h(z)\,dx=D/2+s z_0(1-z_0)L_b$. Hence
+\[
+\begin{aligned}
+ P&=G+L_b/H_0,\qquad Q=\tfrac12-bG+(a-b)L_b/(2H_0),\\
+ B&=a^2/2+sD/4+\frac{a-b}{2H_0}
+              \bigl(D/2+s z_0(1-z_0)L_b\bigr)-bQ .
+\end{aligned}
+\]
+These formulas also apply at $U=1$, where $G=0$. For $U\le1/2$
+one instead has $P=\log((U+b)/b)$, $Q=U-bP$, $B=U^2/2-bQ$.
+In both regimes $P=\log(1/b)+O_U(1)$ and
+$(Q,B)=(Q_U,B_U)+O_U(b\log(1/b))$ as $b\downarrow0$.
+
+For $\alpha>0$, the limiting inverse form on the constant is
+$1/\kappa_0+B_U$, with $\kappa_0=4\alpha/(2+\alpha)$. This gives
+the threshold with strict monotonicity; for $\alpha=0$ the form
+is $P\to\infty$. When $M>1$, equality holds in \eqref{eq:det}
+for $\lambda=M$ alone among $\lambda>1$. At criticality the constant term in \eqref{eq:det} is
+$\kappa_0(1-Q_U)^2$. The derivative in $\alpha$ of its coefficient
+of $P$ there is $(1-B_U)8/(2+\alpha_c)^2$. The endpoint errors
+in \eqref{eq:det} are $O_U(b\log^2(1/b))$. Finally $M-1\to0$ by norm
+continuity in the rank-one price. Set $\kappa_c=4\alpha_c/(2+\alpha_c)$.
+At equality in \eqref{eq:det}, divide the constant term by the negative
+of the coefficient of $P$. Since $P/\log(U/b)\to1$ and
+$\kappa_c(1-B_U)=1$, this gives the limit in \eqref{eq:critical}:
+\[
+ \frac{\kappa_c(1-Q_U)^2}{(1-B_U)\,8/(2+\alpha_c)^2}
+ =\frac{\kappa_c^2(2+\alpha_c)^2}{8}(1-Q_U)^2
+ =2\alpha_c^2(1-Q_U)^2 .
+\]
+\end{proof}
+
+\paragraph{Related curvature control.}
+For an ideal $k$-coordinate comparison, group the ordinary
+Polymath row weights in pairs. On $\sum x_i=S\le1$, take
+$w_i=1-S+kx_i$, so $\sum_i w_i=k$. Fix all but two coordinates
+$x,y$ and let $L$ be the remaining length. The pair weight is
+$w_i+w_j=2L+(k-2)(x+y)$. Scale by $L$ and apply the two erasures
+to the input divided by the square root of the pair weight.
+For $k>2$ the scaled two-output
+Gram has multiplication part
+$A(x)=\log(k/(2+(k-2)x))/(k-2)$ and off-diagonal kernel
+$\one_{x+y\le1}/(2+(k-2)(x+y))$. Its upper norm $\lambda_k$
+bounds the two squared output norms by $\lambda_k\int(w_i+w_j)|f|^2$.
+Summing over pairs counts every output and every weight $k-1$ times.
+This gives the global bound $k\lambda_k$ for the sum of squared
+one-coordinate erasures divided by $\|f\|_2^2$ on the unit simplex.
+The supplied exact Schur check gives $M_{36}<3.684015$
+in the unweighted simplex problem, improving the elementary
+$36\log36/35$ bound for this comparison only. We do not claim an
+optimal bound or novelty for strictness by itself; compare
+Ju's spectral work \cite{Ju}.
+
+\section{A two-channel capacity for a pair upper bound}
+Here the context is a fixed admissible tuple with a fixed regular
+bounded root profile and physical root radius $\rho$. The prime
+pair is at specified distinct slots $i,j$. Use squarefree, mutually coprime roots outside
+a slowly growing presieve $W$ and harmonic weights
+$q(u)=1/(B_\rho\varphi(u))$, where
+$B_\rho=(\varphi(W)/W)\log(x^\rho)$. Erasure sums out a coordinate
+with these weights. The companion notes give the harmonic limits. Suppose the ordinary root
+Gram is available below a total length $\sigma<1/2$ and the
+one-prime Gram in the other slots below length $\tau<1/4$,
+with $\sigma>\rho$. These are classical comparison ranges for
+fixed shifts and the usual slowly growing presieve; no two-prime
+distribution is used.
+
+For a retained row of length $t$, let $Q_0$ be its ordinary
+harmonic mass for the two new coordinates of total length at most
+$\sigma-t$ and $Q_1$ its harmonic mass for one coordinate up to
+$\tau-t$. In the original normalization the one-prime norm costs
+$\rho$ times the ordinary norm. For $0<\theta<1$ and prescribed
+pair-erased value $m$ let $C=(1-\theta)Q_0+\theta Q_1/\rho$.
+Spread $(1-\theta)m/C$ as a constant on the first domain and
+$\theta m/(\rho C)$ on the second. The two lifts add to $m$
+exactly after erasure. At a prime pair the two lifted amplitudes
+therefore reconstruct the original amplitude. Weighted Cauchy
+costs $1/(1-\theta)$ times the ordinary square and $1/\theta$
+times the single-prime-conditioned square. The resulting row
+cost is exactly $|m|^2/C$. With ordinary squared norm $I$ and limiting
+pair marginal $J$, let $d\nu$ denote the limiting retained measure.
+For $t\le\rho$, $Q_0$ and $Q_1$ have limits
+$(\sigma-t)^2/(2\rho^2)$ and $(\tau-t)_+/\rho$, respectively.
+Thus the limsup of the pair-weighted square divided by the ordinary
+mean square is at most
+\begin{equation}\label{eq:pair}
+ \frac1I\int \frac{\rho^2|J(r)|^2}{
+             (1-\theta)(\sigma-t)^2/2+\theta(\tau-t)_+}\,d\nu(r).
+\end{equation}
+The ordinary lane stays nonempty even where the one-prime lane
+vanishes. This justifies the same fixed $\theta$ on rows with
+varying $t$; a rowwise minimum of two final bounds is not the
+argument. Common normalization explains the dimension difference.
+
+For clarity, the conditional Gram is paid using Bombieri--Vinogradov
+at moduli at most $W x^{2\tau}$ \cite{Bom,Pascadi}. Divisor weights are
+absorbed by applying Cauchy--Schwarz to the discrepancy and using
+a trivial discrepancy bound times a fixed divisor moment in one factor. At a prime $p$ outside the presieve the old basis
+$1-p\one_{p\mid n+h_l}$ becomes
+$(1+q_p)(1-(p-1)\one_{p\mid n+h_l})-q_p$, where $q_p=1/(p-1)$.
+Dropping a prime in the transformed coefficients carries $O(q_p^2)$
+including its harmonic weight. The centered local Gram among
+remaining labels is $I-q_p\one\one^{\mathsf T}$; summable dropped
+extensions and the usual harmonic overlap bounds preserve the
+limiting diagonal. This identifies precisely the classical
+one-prime input in \eqref{eq:pair}. Compare existing long-pair penalties
+\cite{AY}; the present calculation concerns the capacity mixture,
+not the idea of detecting gaps by subtracting a long pair.
+
+On the fixed 37-slot (width-168) profile with $\rho=.296$ and $\sigma=.49999$, the supplied rational
+checker gives, outward-rounding the display, ordinary-only
+$[.01350780327,.01361358338]$ and mixed at $\theta=1/2$,
+$\tau=.24999$, $[.01200759189,.01220126517]$. Conditional on the
+recorded input $\ell^1$ approximation bound, reduction of this
+\emph{certificate cost} is over $.00130653$. The checker includes
+potential error in cells with stored mass zero. This is not a
+measured prime-pair rate or a positive whole-gap certificate.
+
+\section{Reciprocal phases: a positive mean-square comparison and a veto}
+Write $e(t)=\exp(2\pi it)$ and $e_r(t)=e(t/r)$. For fixed shifts $\theta_i$ and positive integers $s_i,H_i$, put
+$Q=\operatorname{lcm}_i s_i$ and fix $D\ge1$. On reduced points
+$t/d$ with $d\sim D$ and $(d,Q)=1$, consider
+$P_i=\sum_{1\le h\le H_i} a_{i,h}(d,t)e(h(t\overline{s_i}/d+\theta_i))$,
+where the amplitude plus total variation along $h$ is at most 1.
+Let $N=\sum_i(H_i-1)Q/s_i$ and let $m_0$ be the largest number of
+representations of one integer as $\sum_i h_i Q/s_i$ in these
+ranges. Then the sum of $\prod_i |P_i|^2$ over the reduced points
+is $\ll (D^2+N)m_0\prod_i H_i$, with constant depending on the
+number of slots. By Abel summation, each square is bounded by an absolute constant times
+the sum of the squares of two Dirichlet kernels with shifts
+separated by $1/(2H_i)$ (their sine and cosine numerators cover
+each other). Expand the finite number of choices, replace $t$ by
+$t\overline Q\pmod d$, and apply the classical additive large
+sieve \cite{MV} on points separated by $\gg D^{-2}$. The integer frequency
+norm is at most $m_0\prod H_i$ by Cauchy--Schwarz. If each $s_i$ has a divisor $u_i\ge H_i$ coprime to every $s_j$
+with $j\ne i$, then $m_0=1$: modulo $u_i$ the frequency determines
+$h_i$, since $Q/s_i$ is a unit and the other terms vanish. This is a use of classical
+large sieve, not a new large-sieve theorem. Arbitrary $d$-dependent
+phase shifts can align a chosen unit for each $d$. For example, take
+one slot with $s_1=1$, $H_1\asymp D^2$ and shift $-1/d$. The term
+at $t=1$ alone gives a sum $\gg D H_1^2$ for constant coefficients,
+exceeding the asserted fixed-shift bound.
+
+A different calculation shows why it is unsafe to take absolute
+values of a genuine coarse Fourier decomposition. Let $L$ be
+squarefree, $p$ a positive integer and $r$ a prime not dividing $pL$.
+At each prime $\ell\mid L$, let
+$q\equiv c_\ell+a_\ell/(z-b_\ell)\pmod\ell$ with $a_\ell\ne0$.
+Omit the pole and at most an absolute constant of additional
+residues per prime. The local restrictions specify the allowed
+set by the Chinese remainder theorem. Put $B=pL$, $m^*(q)=m_p+pz(q)$ with
+$0\le z<L$, and $m_p$ a fixed integer with $0\le m_p<p$. Assume allowed density
+$X^{-o(1)}$ and polynomial scales in $X$, with
+$X^\epsilon\le K\le \sqrt r\,X^{-\epsilon}$ and
+$Kr/L\le X^{-\epsilon}$ for a fixed $\epsilon>0$. For fixed
+nonzero smooth compactly supported $\Psi$ and $vc\not\equiv0\pmod r$,
+define
+\[
+ L_v(q)=\sum_k\Psi\left(\frac{m^*(q)+Bk}{KB}\right)
+                 e_r\left(-\frac{vc}{m^*(q)+Bk}\right),
+\]
+omitting poles and setting $L_v$ to zero off the allowed set.
+With $\widehat L_v(j)=L^{-1}\sum_{q\bmod L} L_v(q)e(-jq/L)$,
+\begin{equation}\label{eq:fourier}
+ r^{-1}\sum_j|\widehat L_v(j)|\gg X^{-o(1)} K\sqrt L/r^{3/2} .
+\end{equation}
+Here are the estimates that prove \eqref{eq:fourier}. For the mean square, the
+diagonal contributes $K X^{-o(1)}$. For distinct lifts, completing
+the two distinct reciprocal poles at $r$ gives a Kloosterman sum
+up to finitely many exceptions: $(n+a)/(n+b)$ reduces their
+difference to a linear combination of that variable and its inverse.
+Weil's bound \cite{Weil} and incomplete-endpoint errors give
+$O(X^{o(1)}K^2(r^{-1/2}+r/L))$ after local-mask expansion. The
+scale assumptions make this negligible. To bound the Fourier
+coefficient at $j$, combine $z+Lk$ into one physical interval
+of length $\asymp KL$. With $D_j=L/(L,j)$, completion at $rD_j$
+and expansion of inactive unit holes give
+\[
+ |\widehat L_v(j)|\ll X^{o(1)}\left(\frac K{rD_j}+
+                                     \frac{\sqrt{rD_j}}L\right).
+\]
+The normalized main uses the pure reciprocal Ramanujan mean
+at active local factors. More precisely, the zero dual frequency
+costs $O(1)$ per active prime before division by the modulus.
+Nonzero frequencies satisfy the square-root estimate by the
+Kloosterman bound, with a bounded number of exceptions removed.
+On inactive primes, expand the forbidden residues by
+inclusion--exclusion. Each progression has step coprime to $rD_j$;
+its main term scales by the reciprocal step. Summing costs
+$X^{o(1)}$ since the number of choices is at most a fixed constant
+to the power $\omega(L)$. The smooth completion error comes from
+one interval, not $K$ separate completions. In Parseval, the first
+term can be absorbed by Cauchy--Schwarz because
+$\sum_jD_j^{-2}\le\sum_{d\mid L}d^{-1}=X^{o(1)}$.
+Indeed this contribution is at most $X^{o(1)}K^{3/2}/r$,
+negligible against the diagonal by a power of $X$. Bound $\sqrt{rD_j}/L\le\sqrt{r/L}$ in the remaining part to
+obtain \eqref{eq:fourier}. For $(\log_X K,\log_X L,\log_X r)$ tending to
+$(.000146,.4919056100685,.075979)$ this gives a loss exponent of at least
+$.132130305034-o(1)$ for an absolute Fourier recombination after
+a uniform twisted bound. It does not rule out an estimate retaining
+the joint phases; it does not alone control a prime correlation.
+
+\paragraph{AI assistance.}
+GPT-6.3 Astra and other AI tools contributed to the research,
+proof development, computations, writing and internal checks.
+Gemini assisted with revision. These checks are not human peer review.
+
+\begin{thebibliography}{99}
+\raggedright\small\setlength{\itemsep}{2pt}
+\bibitem{PWM} D. H. J. Polymath, Variants of the Selberg sieve,
+and bounded intervals containing many primes, \emph{Res. Math. Sci.}
+1 (2014), article 12, Section 6, \doi{10.1186/s40687-014-0012-7}.
+\bibitem{Ju} Quanxi Ju, \emph{Real-Analytic Maximizers, Exact Essential Spectrum,
+and Convex Geometry of the Maynard-Tao Sieve Operator},
+Theorems 1.1 and 1.4,
+\href{https://hexagonmath.org/2612.00877v2}{Hexagon 2612.00877v2}.
+\bibitem{AY} Sahibzada Allahyar and Theodoros Yianni, Infinitely many small
+ prime gaps of 180 or less,
+Sections 1.3 and 7.1 and Proposition 2.2,
+\href{https://hexagonmath.org/2612.00427v2}{Hexagon 2612.00427v2}.
+\bibitem{Bom} E. Bombieri, On the large sieve, \emph{Mathematika}
+12 (1965), 201--225, \doi{10.1112/S0025579300005313}.
+\bibitem{Pascadi} A. Pascadi, Smooth numbers in arithmetic progressions
+to large moduli, \emph{Compos. Math.} 161 (2025), Eq. (1.1),
+\doi{10.1112/S0010437X2500747X}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, The large sieve,
+\emph{Mathematika} 20 (1973), 119--134, \doi{10.1112/S0025579300004708}.
+\bibitem{Weil} A. Weil, On some exponential sums, \emph{Proc. Natl.
+Acad. Sci. USA} 34 (1948), 204--207,
+\doi{10.1073/pnas.34.5.204}.
+\end{thebibliography}
+\end{document}

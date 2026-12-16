@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+% Keep resized math symbols searchable when the PDF is copied as text.
+\ifdefined\pdfglyphtounicode
+\pdfgentounicode=1
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{integraldisplay}{222B}
+\pdfglyphtounicode{integraltext}{222B}
+\pdfglyphtounicode{productdisplay}{220F}
+\pdfglyphtounicode{producttext}{220F}
+\pdfglyphtounicode{bracelefttp}{23A7}
+\pdfglyphtounicode{braceleftmid}{23A8}
+\pdfglyphtounicode{braceleftbt}{23A9}
+\pdfglyphtounicode{braceex}{23AA}
+\pdfglyphtounicode{bracerighttp}{23AB}
+\pdfglyphtounicode{bracerightmid}{23AC}
+\pdfglyphtounicode{bracerightbt}{23AD}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{bracketleftbig}{005B}
+\pdfglyphtounicode{bracketrightbig}{005D}
+\pdfglyphtounicode{angbracketleftbig}{27E8}
+\pdfglyphtounicode{angbracketrightbig}{27E9}
+\pdfglyphtounicode{parenleftBig}{0028}
+\pdfglyphtounicode{parenrightBig}{0029}
+\pdfglyphtounicode{bracketleftBig}{005B}
+\pdfglyphtounicode{bracketrightBig}{005D}
+\pdfglyphtounicode{angbracketleftBig}{27E8}
+\pdfglyphtounicode{angbracketrightBig}{27E9}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\pdfglyphtounicode{bracketleftbigg}{005B}
+\pdfglyphtounicode{bracketrightbigg}{005D}
+\pdfglyphtounicode{angbracketleftbigg}{27E8}
+\pdfglyphtounicode{angbracketrightbigg}{27E9}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\pdfglyphtounicode{bracketleftBigg}{005B}
+\pdfglyphtounicode{bracketrightBigg}{005D}
+\pdfglyphtounicode{angbracketleftBigg}{27E8}
+\pdfglyphtounicode{angbracketrightBigg}{27E9}
+\fi
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\hypersetup{pdftitle={An appendix implication and independent checks for bounded prime gaps},pdfauthor={}}
+\title{An appendix implication and independent checks\\for bounded prime gaps}
+\author{}\date{}
+\newcommand{\doi}[1]{DOI: \href{https://doi.org/#1}{\texttt{#1}}}
+\begin{document}
+\maketitle\vspace{-2.6em}
+\begin{abstract}
+We isolate a dependency-preserving implication of the Appendix of
+Song and Yue's v1 preprint: its original-price zero-slice balance,
+first-prime comparison and ordinary comparison imply
+$\liminf_{n\to\infty}(p_{n+1}-p_n)\le 158$, without using the endpoint
+penalty of that Appendix. The finite zero-slice numerical inequality
+is independently checked by outward bounds. The deduction is not
+an independent verification of the preprint's analytic distribution
+estimates and is not a priority claim. We also record two local
+substitutions for zero-free-region calls and quantitative limits of
+one alternative based on dense divisors.
+\end{abstract}
+
+\section{Statement and scope}
+Write $H_1=\liminf_{n\to\infty}(p_{n+1}-p_n)$. We cite section,
+definition and lemma numbers from the fixed version \cite{SY}, whose
+public listing is dated 15 December 2026 (the PDF is dated 12 December).
+Its main result states $H_1\le 162$, and Theorem A.204 states $H_1\le160$.
+Here the narrower interval comes from retaining only the first 35 shifts
+in the prime count while leaving the 36th shift in the sieve weight.
+An independent public line of work also proposes $H_1\le158$:
+version 1 of the Glazer-curated project assumes a hybrid large-sieve
+estimate; version 2 includes a proposed proof of that estimate and
+reports internal but not human expert or formal verification
+\cite{Glazer}. We do not assess that separate proof and make no
+claim of priority. The distinction here is that the prime count,
+not the dimension of the sieve weight, is reduced.
+
+\begin{theorem}[Implication of the stated Appendix comparisons]\label{thm:158}
+Use the tuple, trial, normalization and original prices of \cite{SY},
+Appendix A. Assume the identification of the zero-slice balance in
+A.193 and the analytic comparisons A.188 and A.196--A.197 for smooth
+trials on that tuple, with the continuity at zero proved in A.194.
+A strict positive zero-slice balance implies $H_1\le 158$.
+The finite balance can be obtained from the stronger numbers already
+printed in A.75, A.117 and A.180 or from the independent arithmetic
+checks in Section~\ref{sec:num}. The implication needs neither a
+prime estimate for the last shift nor an estimate for simultaneous
+primes at a specified pair of shifts.
+\end{theorem}
+
+This is a conditional statement about specified comparisons, not a
+claim that GRH alone entails the distribution result. In particular
+A.197 invokes several high-modulus comparisons in Section 5; these
+are not proved here. This note also does not independently reprove
+Song--Yue's Lemma 2.34 or the cited result \cite{OAI}.
+
+\clearpage
+\section{The deduction}\label{sec:proof}
+Let $h_1<\cdots<h_{36}$ be the tuple of A.182. Explicitly, it is
+\begin{center}\small
+$0,2,6,8,12,18,20,26,30,32,36,42,48,50,56,62,68,72,$\\
+$78,86,90,96,98,102,110,116,120,128,132,138,140,146,152,156,158,162.$
+\end{center}
+It is obtained by deleting the residues
+$(1,1,4,3,5,1,7,9,11,5,13)$ modulo successive primes through 31.
+This proves admissibility for these primes; larger primes have more
+classes than the tuple has elements. In particular $h_{35}-h_1=158$.
+
+Let $r(n)=\sum_{i\le35}\one_{\mathbb P}(n+h_i)$. For a fixed smooth
+nonzero $e\ge0$ supported in a small positive interval for the last
+length and for smooth trial index $a$, write $H_{e,a},D_{e,a}$ for
+the forms of A.187. There is no factor of 36 converting $r$ into a
+total count: A.197 is stated for exactly these 35 detected slots.
+Both averages use A.183 and range over $x\le n<2x$ in the fixed
+admissible class, with a positive normalization.
+
+The identity in the proof of A.193 is
+\begin{equation}\label{eq:balance}
+ j(0)-d(0)=J(F,U)-\bigl(D-D_0+\Delta\bigr)-\operatorname{tr}(QM).
+\end{equation}
+Substituting the original tabulated inequalities into \eqref{eq:balance} gives the strict
+lower bound
+$.99847577-.000609-.997790=.00007677$.
+The non-strict statement of A.193 alone is insufficient here.
+Likewise we use what is shown in the \emph{proof} of A.194: the
+perturbations of both $j$ and $d$ are $O(t)$ separately. The support
+and price changes occur on finitely many length strips that shrink
+with $t$. List tests are made on the original list; what changes is
+whether they are activated. Bounded marginals allow integration in
+one coordinate of each affected argument. This also gives right
+continuity by dominated convergence, which is all we need. Choose a
+fixed $e$ with positive support contained in an interval on which
+$j(t)-d(t)>0$. No singular choice or $x$-dependent concentration is used.
+
+A.196 and A.197 give
+\begin{equation}\label{eq:tail}
+ \liminf_{a\to\infty}\,\liminf_{x\to\infty}
+  \left\langle rH_{e,a}-D_{e,a}\right\rangle_x
+ \ \ge\ \int e(t)^2\{j(t)-d(t)\}\,dt>0.
+\end{equation}
+Here the ordinary comparison has an actual inner limit for each
+fixed smooth trial, so subtracting it from the first-prime lower
+limit is legitimate. Fix one sufficiently late trial before taking
+$x$ large. The common probes in the smoothed forms preserve A.188
+(as noted in A.196): $D_{e,a}\ge\max(0,H_{e,a})$. If $r(n)=0$ the
+score is $-D_{e,a}\le0$; if $r(n)=1$ it is $H_{e,a}-D_{e,a}\le0$.
+Thus \eqref{eq:tail} forces $r(n)\ge2$ somewhere in each sufficiently
+late interval. Two primes among the first 35 shifts lie in an
+interval of length 158 and contain a pair of consecutive primes at
+separation at most 158. Let $x$ increase without bound. This proves
+Theorem~\ref{thm:158}. In particular A.189--A.190 and A.198--A.203
+are not used. The extra slot remains relevant to the hypotheses of
+the ordinary and prime comparisons; the deduction does not delete
+it from those forms.
+
+\section{Independent finite check}\label{sec:num}
+The checker reconstructs the original-price arithmetic conclusion
+from outward inputs; it does not replace a missing component by a
+printed assertion. The checks are tied to the fixed v1 PDF
+(SHA-256 beginning \texttt{779280bbbbdc387b}). An exact parse of the
+published matrix integers reproduces both positive-definiteness
+pivot lists used at A.80; this check concerns the finite matrices,
+not the arithmetic averaging.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Quantity or count & Checked bound or completion \\
+\midrule
+$J(F,U)$, A.75 & $> .99847577925257$ \\
+$D-D_0+\Delta$, original price & $< .000579832459068$ \\
+$\operatorname{tr}(QM)$, ordinary side & $< .997809899992682$ \\
+A.103 finite pair--band records & $1485$ of $1485$ \\
+A.179 selected finite modes & $2506$ of $2506$ \\
+Original-price strict balance, rounded down\textsuperscript{*} & $.000086046800824544$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize\noindent\textsuperscript{*}Each bound is rounded outwards independently from its exact rational
+endpoint. Subtracting the three displayed bounds gives $.000086046800820$;
+the last row instead uses the unrounded endpoints in \eqref{eq:balance}.\par}
+\medskip
+A.103/A.104 are checked with signed finite contractions and separate
+frequency tails; A.116 with 24 outward band inputs. The selected
+angular calculation uses exact dyadic summation of checked binary64
+centers and explicitly pays the full relaxed truncation, physical
+projection and arithmetic allowances (at most 119.932, 8 and 12
+millionths, respectively). The final join uses rational arithmetic.
+The angular centers are numerical inputs with error allowances;
+the exact summation does not by itself certify the allowances.
+
+The evidence package verifies the frozen certificate records,
+finite matrix arithmetic, counts, guards and assembly from a clean
+extraction. This is distinct from rebuilding every projected mode
+or proving the analytic frequency/measure comparisons from scratch.
+The README identifies the numerical-input provenance and dependencies.
+
+\section{Two zero-free-region calls that can be bypassed locally}
+The following two observations are reductions of analytical
+hypotheses for specified steps, not a replacement for A.197.
+
+\begin{proposition}[Short-modulus part of 5.58]\label{prop:bv}
+In Lemma 5.58 of \cite{SY}, the part with at least one retained total
+at most $.21476$ can be handled by classical Bombieri--Vinogradov
+with the original divisor weights, without the appeal to Lemma 5.3.
+\end{proposition}
+\begin{proof}
+All compatible moduli $q$ there satisfy $q\le W_0x^{.49996}$; $W_0$
+is polylogarithmic by Definition 3.1191. Let $E(q)$ be the maximum
+prime-count discrepancy over units on the translated interval. The
+classical theorem applied at the two endpoints gives
+$\sum_q E(q)\ll_A x(\log x)^{-A}$ for arbitrary fixed $A$ \cite{Bom,Pascadi}.
+For any fixed $C$, Cauchy--Schwarz gives
+\[
+ \sum_q\tau(q)^C E(q)\le
+ \left(\sum_q E(q)\right)^{1/2}
+ \left(\sum_q\tau(q)^{2C}E(q)\right)^{1/2}.
+\]
+The second sum is bounded by $x$ times a fixed log power, by
+$E(q)\ll x\tau(q)/q$ and harmonic divisor moments. This absorbs
+the normalizer $W_0b^{36}/x$ and ensures $o(1)$. We do not retain
+the stronger individual discrepancy bound of 5.3.
+\end{proof}
+
+\begin{proposition}[Reduced-center step in 5.30]\label{prop:poisson}
+With the mean-square estimate 5.14 kept as an input, the use of
+5.28 in 5.30 of \cite{SY} can avoid the invocation of 5.9. None of
+the scales admitted by Definition 5.16 needs to be removed.
+\end{proposition}
+\begin{proof}
+At that center the $n$ sum is a primitive nonprincipal character
+modulo $f$ against a smooth weight, with no Mellin twist $n^{it}$.
+On length $U$, completion has no zero dual, and the nonzero Gauss
+sums contribute at most
+$(U/\sqrt f)\sum_{j\ne0}|\widehat w(jU/f)|\ll\sqrt f$.
+Trivial counting improves this to $U$ for a short block. The actual
+weight derivatives on the dyadic block have rapid decay in $U/P$;
+thus its combined cost $C(P)$ is $\ll^\circ\min(P,\sqrt f)$ for
+$P\ge1$, and is $O_A(P^A)$ for $P<1$. Replace $\sqrt P$ by $C(P)$
+in the three terms displayed in 5.30 (the first and third contain
+$\sqrt{fP}$). With $BV=Z/(GDQP)$, $V\ge1$, magnitudes are bounded,
+up to subpowers, by
+\[
+ \frac{\sqrt f Z}{LG^2DQ^2},\qquad
+ \frac{1}{L\sqrt D},\qquad
+ \frac{\sqrt f H}{LGDQ}.
+\]
+Indeed the first acquires $C(P)/P^2\ll^\circ1$ and the third
+$C(P)/P\ll^\circ1$. These bounds are admissible by $f\ll R$,
+$Z\sqrt R\le Q^2$, and $H\sqrt R\le Q$. This argument neither
+establishes the stand-alone bound $C(P)\ll^\circ\sqrt P$ nor removes
+the independent twisted smooth-character call to 5.9 inside 5.14.
+\end{proof}
+
+\section{Dense divisors: coverage and an obstruction}
+A subset of the genuine moduli beyond the classical range can be
+handled by the manuscript's existing dense-divisor theorem. Write
+$\theta=\log_x q$ and $F_q(y)$ for the sum of lengths of its prime
+factors of lengths at least $y$, counted once. On a shell with
+left endpoint $w$ and width $10^{-7}$ take
+$\delta=.524995-w$, $\omega=(w-.5)_+/2+.000001$ and cutoff slack
+$10^{-6}$. For the shells $.49999\le w\le .524971$, the inequalities
+of Definitions 2.5 and 2.8 at order three hold. If
+$F_q(y)+3y\le .52499$ at every prime of length $y>\delta$, Lemma
+3.1277 gives the third-order divisibility needed for Lemma 2.31.
+In particular, genuine allowed moduli with all prime lengths at
+most $.02498$ meet this test by adding the two 5.45 inequalities.
+This is a sufficient subset criterion.
+
+\begin{proposition}[Two elementary necessary conditions]
+If $q$ is triply $x^\delta$-densely divisible and its two largest
+prime lengths are $y_1\ge y_2$, then
+$y_1\le\theta/4+3\delta/4$ and $y_1+y_2\le\theta/2+\delta$.
+\end{proposition}
+\begin{proof}
+Request the split of order $(1,1)$ at target $x^{\theta/2+\delta/2}$.
+Both resulting factors have length at most $\theta/2+\delta/2$.
+In a singly dense factor containing a prime of length $y$, the
+other factors have total length at least $y-\delta$ (take the
+single-divisor target just below that prime). This gives the first
+inequality. If $y_1+y_2>\theta/2+\delta$, the two primes have to lie
+in different factors. Apply that same necessity to each factor and
+add to obtain $\theta\ge2(y_1+y_2)-2\delta$, a contradiction.
+\end{proof}
+
+These conditions obstruct direct use of the order-three estimate
+on the entire two-list family of 5.46.
+For example, each of two lists may have total $.26248$, with one
+prime length $.1499$, nine near $.01$, and small lengths totalling
+$.02258$. A dyadic ladder of two lengths $5\cdot 10^{-10}2^j$ for
+each $0\le j\le23$, four more of size $5\cdot 10^{-10}$ and one
+length $.005802783$ realizes the small part. For $\epsilon=10^{-9}\le y\le .057$, let
+$A(y)$ denote the mass of lengths at least $y$ in one list.
+Checking $A(y)+1.5y<v=.26248$ at the two endpoints and at all
+factor lengths in the interval suffices: the expression rises
+between successive downward jumps, with the larger value at a
+jump included. The check is rational. Also $A(.057)=.1499<.1997$.
+The strict margins allow approximation by distinct primes in
+disjoint lists as $x$ grows, even when several limiting lengths
+coincide. Indeed one may take primes in $[x^s,2x^s]$ for each
+fixed length $s$ and apply the prime number theorem.
+
+For order three, Definitions 2.5 and 2.8 require
+$\theta\le 1/2+2\omega-\epsilon'$ for a positive slack $\epsilon'$
+and $240\omega+80\delta<3$. Hence
+$\delta<1.5(.525-\theta)$. The following numbers are limiting
+exponents; the strict gap absorbs the $o(1)$ from the prime choices.
+
+\begin{center}
+\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Two-list modulus & $\theta$ & $y_1+y_2$ & Ceiling for $\theta/2+\delta$\\
+\midrule
+Product of both lists & $.52496$ & $.2998$ & $.26254$\\
+Enlarged as in 5.46 & $[.52497999,.52498]$ & $.2998$ & $.26252001$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The enlargement uses only primes of length at most $10^{-9}$, so
+neither of the two largest lengths changes. In both rows the
+second necessary condition fails. This obstructs a uniform use of
+this order-three theorem on the admitted family; it says nothing
+about the actual prime discrepancy for an individual modulus.
+
+\paragraph{Scope of verification.}
+The local arguments leave the twisted smooth-character estimate
+inside 5.14 and the other high-modulus inputs to A.197 in place.
+The logical implication in Theorem~\ref{thm:158}, the finite
+balance check and these two local substitutions have separate
+hypotheses.
+
+\paragraph{AI assistance.}
+GPT-6.3 Astra and other AI tools contributed to the research,
+proof development, computations, writing and internal checks.
+Gemini assisted with revision. These checks are not human peer review.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{SY} Zhao Song and Song Yue, \emph{Bounded Gaps Between Primes:
+An Upper Bound of 162}, Hexagon 2612.02215v1.
+\href{https://hexagonmath.org/2612.02215v1}{Version and source page}.
+\bibitem{OAI} OpenAI, \emph{The extended Riemann hypothesis for
+Dedekind zeta functions}, 11 December 2026 edition, Corollary 1.2
+and related Dirichlet specialization.
+\href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{Manuscript and source}.
+\bibitem{Bom} E. Bombieri, On the large sieve, \emph{Mathematika}
+12 (1965), 201--225, \doi{10.1112/S0025579300005313}.
+\bibitem{Pascadi} A. Pascadi, Smooth numbers in arithmetic progressions
+to large moduli, \emph{Compos. Math.} 161 (2025), Eq. (1.1),
+\doi{10.1112/S0010437X2500747X}.
+\bibitem{Glazer} GPT-6.3 Astra, project directed by Elliot Glazer,
+\emph{Prime gaps of at most 158},
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v1.0.0/prime-gaps}{version 1} and
+\href{https://github.com/elliotglazer/astra-6-3-math/tree/prime-gaps-v2.0.0/prime-gaps}{version 2};
+see the stated verification limitations.
+\end{thebibliography}
+\end{document}
